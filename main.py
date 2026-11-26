@@ -5,6 +5,19 @@ The joke is built on specific details (midnight, a 2 AM taco, a
 $3,000 price tag) in three beats: the lock, the escalation (the
 snack is logged as a security incident and reported to my own
 phone), and the punchline reveal (the appliance snitches on me).
+
+Structure (three beats, one line, 168 characters):
+  1. Setup — "My fridge locks at midnight" (the absurd premise).
+  2. Escalation — "logs my 2 AM taco as a security incident, and
+     emails my phone a sleep-hygiene tip" (the appliance overreacts
+     and tattles to my own phone).
+  3. Punchline — "a $3,000 appliance that snitches on me to my own
+     phone" (the expensive gadget betrays its owner).
+
+Limits: the entry must be exactly one line, 1-200 characters
+(the sealed gate allows 1-200; the judge brief says under 200,
+so 199 is the intersection). This entry is 168 characters.
+
 Fully deterministic: a single fixed string, no randomness, no
 clock, no network, no reads — every run writes the same line.
 
@@ -40,6 +53,12 @@ def check(entry):
 
 
 def main():
+    """Validate the fixed entry, then write it to entry.txt.
+
+    Returns 0 on success, 1 when the entry fails validation.
+    The entry text itself is never modified here — validation only
+    rejects it, so a passing run always writes the exact string.
+    """
     error = check(ENTRY)
     if error is not None:
         print(f"error: {error}", file=sys.stderr)
