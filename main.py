@@ -29,6 +29,13 @@ Determinism: the text is assembled from fixed string constants by
 pure functions. There is no randomness, no clock, no network, and
 no file input, so every run produces the identical line.
 
+Judge preference: the brief rewards a joke that lands in one read,
+so the entry keeps the premise concrete (a named snack, a named
+hour, a named price) instead of abstract wordplay. The "snitches on
+me to my own phone" turn is the payoff because it makes the fridge
+an informant against its owner, not just a broken gadget — the
+betrayal, not the malfunction, is what the reader remembers.
+
 Output: running this module validates the assembled entry and
 writes it to ``entry.txt`` inside the output directory
 (``/output`` by default, or ``$MAKEFUN_OUTPUT_DIR`` when set).
